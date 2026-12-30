@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Coffee Shop</title>
+<meta name="description" content="Coffee Shop: меню, бронь столика, адрес и часы работы.">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="#home"><svg viewBox="0 0 24 30" aria-hidden="true"><path d="M12 1C16 9 22 13 22 19a10 10 0 0 1-20 0C2 13 8 9 12 1Z"/></svg>Coffee Shop</a>
+  <nav><a href="#menu">Меню</a><a href="#beans">Зёрна</a><a href="#book">Бронь</a><a href="#where">Адрес</a></nav>
+  <span id="open" class="open"></span>
+</header>
+
+<main>
+<section id="home" class="hero">
+  <div class="say">
+    <h1>Кофе видно насквозь</h1>
+    <p>Выберите напиток и посмотрите, из чего он сложен. Мы наливаем в прозрачное стекло и ничего не прячем.</p>
+    <div id="pick" class="pick" role="group" aria-label="Выбор напитка"></div>
+    <div class="now"><b id="nName"></b><span id="nInfo"></span><strong id="nPrice"></strong></div>
+    <a class="btn" href="#book">Забронировать столик</a>
+  </div>
+  <div class="glass" id="glass"></div>
+</section>
+<svg class="drip y" viewBox="0 0 1440 170" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H1440V40C1400 40 1392 120 1360 120S1322 50 1280 50 1236 90 1200 90 1160 40 1100 40 1060 160 1016 160 980 60 920 60 880 100 840 100 800 36 740 36 690 130 650 130 612 54 560 54 512 84 470 84 430 40 380 40 336 150 296 150 256 56 210 56 160 96 120 96 80 40 0 40Z"/></svg>
+
+<section id="menu" class="menu">
+  <div class="head"><h2>Меню</h2><div id="filters" class="filters" role="group" aria-label="Фильтр меню"></div></div>
+  <div id="cards" class="cards"></div>
+</section>
+
+<section id="beans" class="beans">
+  <h2>Три зерна на этой неделе</h2>
+  <p>Скажите бариста, какой вкус любите. Он сварит эспрессо на подходящем зерне.</p>
+  <div id="beanList" class="blist"></div>
+</section>
+
+<section id="book" class="book">
+  <div class="plan">
+    <h2>Выберите столик</h2>
+    <p>Нажмите на свободный стол на плане зала.</p>
+    <svg id="plan" viewBox="0 0 640 460" role="group" aria-label="План зала"></svg>
+  </div>
+  <form id="form">
+    <h3 id="chosen">Стол не выбран</h3>
+    <label>Имя<input id="fName" autocomplete="name" required></label>
+    <div class="two"><label>Дата<input id="fDate" type="date" required></label><label>Время<input id="fTime" type="time" min="08:00" max="21:00" value="18:00" required></label></div>
+    <label>Гостей<select id="fN"></select></label>
+    <button class="btn" type="submit">Отправить бронь в WhatsApp</button>
+    <p id="msg" role="status"></p>
+  </form>
+</section>
+
+<img class="room" src="https://images.unsplash.com/photo-1453614512568-c4024d13c247?w=1900&h=900&fit=crop&q=75&auto=format" alt="Зал кофейни с лампами и стойкой" loading="lazy">
+<section id="where" class="where">
+  <div><h2>Абая, 14</h2><p>Вход со стороны парка. Есть розетки, вай-фай и детский стул.</p></div>
+  <dl><div><dt>Пн–Пт</dt><dd>8:00–22:00</dd></div><div><dt>Сб–Вс</dt><dd>9:00–23:00</dd></div><div><dt>Телефон</dt><dd>+7 700 555 01 14</dd></div></dl>
+</section>
+</main>
+<footer><span>Coffee Shop, кофе в прозрачном стекле</span><span>Концепт сайта: название, адрес и цены вымышлены, фото: Unsplash</span></footer>
+<script src="script.js"></script>
+</body>
+</html>

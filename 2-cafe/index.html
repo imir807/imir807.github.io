@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cafe</title>
+<meta name="description" content="Cafe: казахская и восточная кухня, летний двор, банкеты. Меню и бронь онлайн.">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<section class="hero" id="home">
+  <div id="scene" aria-hidden="true"></div>
+  <header><a class="logo" href="#home">Cafe</a><nav><a href="#table">Меню</a><a href="#places">Места</a><a href="#contacts">Контакты</a></nav><button id="sun" type="button" aria-pressed="false">Показать днём</button></header>
+  <div class="say"><h1>Ужин во дворе, под фонарями</h1><p>Плов из казана, лагман ручной вытяжки и чай из самовара. Накройте дастархан прямо здесь, и мы приготовим его к вашему приходу.</p><a class="btn" href="#table">Накрыть дастархан</a></div>
+</section>
+
+<section id="table" class="menu">
+  <div class="intro"><h2>Накройте свой дастархан</h2><p>Нажмите на блюдо, и оно появится на столе. Порции большие, одной хватает на двоих.</p></div>
+  <div class="cols">
+    <div id="dishes" class="dishes"></div>
+    <aside>
+      <div id="round"></div>
+      <div class="sum">
+        <div class="guests"><span>Гостей</span><button type="button" id="minus" aria-label="Меньше гостей">−</button><b id="g">4</b><button type="button" id="plus" aria-label="Больше гостей">+</button></div>
+        <div class="total"><strong id="sum"></strong><span id="per"></span></div>
+        <button type="button" class="link" id="clear">Убрать всё со стола</button>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section id="places" class="places">
+  <h2>Где накрыть</h2>
+  <div id="plist" class="plist" role="group" aria-label="Выбор места"></div>
+  <form id="form">
+    <label>Имя<input id="name" required autocomplete="name"></label>
+    <label>Дата<input id="date" type="date" required></label>
+    <label>Время<input id="time" type="time" value="19:00" min="11:00" max="22:00" required></label>
+    <button class="btn">Отправить заказ в WhatsApp</button>
+    <p id="msg" role="status"></p>
+  </form>
+</section>
+
+<footer id="contacts">
+  <div><h2>Ждём каждый день с 11:00 до полуночи</h2></div>
+  <div class="ct"><p>Улица Наурыз, 27<br>Вход во двор через синие ворота</p><p>+7 700 555 02 27<br>Парковка на 20 машин</p></div>
+  <small>Концепт сайта: название, адрес и цены вымышлены, фото: Unsplash</small>
+</footer>
+<a id="bar" href="#places" hidden></a>
+<script src="script.js"></script>
+</body>
+</html>

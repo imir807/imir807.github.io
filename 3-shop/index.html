@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shop</title>
+<meta name="description" content="Shop: орехи, сухофрукты, сладости и чай на вес с доставкой.">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a class="logo" href="#top">Shop</a><nav><a href="#shop">Каталог</a><a href="#box">Подарочный набор</a><a href="#ship">Доставка</a></nav><button id="open" class="cartb" type="button">Корзина <b id="cnt">0</b></button></header>
+<section class="hero" id="top">
+  <div id="rows" class="rows"></div>
+  <div class="say"><h1>Орехи и сладости на вес</h1><p>Нажмите на любой мешок и добавьте 100 грамм в корзину.</p></div>
+</section>
+<main>
+<section id="shop">
+  <div class="tools"><h2>Каталог</h2><input id="q" type="search" placeholder="Найти: миндаль, мёд…" aria-label="Поиск по каталогу"><select id="sort" aria-label="Порядок"><option value="0">Сначала популярное</option><option value="1">Сначала дешевле</option><option value="2">Сначала дороже</option></select></div>
+  <div id="cats" class="cats" role="group" aria-label="Категории"></div>
+  <div id="grid" class="grid"></div>
+</section>
+<section id="box" class="box">
+  <div><h2>Соберите подарочный набор</h2><p>Шесть отделений по 100 грамм. Нажмите на продукт, и он займёт свободное место. Нажмите на отделение, чтобы освободить его.</p><div id="bpick" class="bpick"></div><div class="bsum"><strong id="bp"></strong><button class="btn" id="badd" type="button">Положить набор в корзину</button></div></div>
+  <div class="tray" id="tray"></div>
+</section>
+<section id="ship" class="ship"><div><strong>0 ₸</strong><p>доставка по городу при заказе от 10&nbsp;000&nbsp;₸</p></div><div><strong>1 000 ₸</strong><p>доставка, если заказ меньше</p></div><div><strong>9:00–21:00</strong><p>привозим в день заказа, каждый день</p></div></section>
+</main>
+<footer><b class="logo">Shop</b><p>Орехи, сухофрукты, сладости и чай на вес.</p><p>Рынок «Шығыс», ряд 4<br>+7 700 555 03 36</p><small>Концепт магазина: название, адрес и цены вымышлены, фото: Unsplash</small></footer>
+<dialog id="cart" aria-label="Корзина"><div class="ch"><h2>Корзина</h2><button type="button" id="close" aria-label="Закрыть корзину">×</button></div><div id="list"></div><form id="form"><div id="tot"></div><label>Имя<input id="name" required autocomplete="name"></label><label>Адрес доставки<input id="addr" required autocomplete="street-address"></label><button class="btn">Оформить в WhatsApp</button><p id="msg" role="status"></p></form></dialog>
+<div id="toast" role="status"></div>
+<script src="script.js"></script>
+</body>
+</html>
