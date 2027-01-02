@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Banquet Hall</title>
+<meta name="description" content="Тойхана: залы, свободные даты, расчёт стоимости тоя и онлайн-приглашения для гостей.">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a class="logo" href="#top"><svg viewBox="-50 -46 100 78" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"><path d="M0 26V-8C0 -42 44 -46 44 -16C44 4 18 6 18 -10C18 -18 28 -20 30 -13"/><path d="M0 26V-8C0 -42 -44 -46 -44 -16C-44 4 -18 6 -18 -10C-18 -18 -28 -20 -30 -13"/></g></svg>Banquet Hall</a><nav><a href="#halls">Залы</a><a href="#dates">Даты</a><a href="#calc">Расчёт</a><a href="#invite">Приглашения</a></nav><a class="btn" href="#calc">Рассчитать той</a></header>
+
+<section class="hero" id="top">
+  <div class="say"><h1>Ваш той в красивом зале</h1><p>Проверьте дату и узнайте стоимость прямо сейчас, без звонков и ожидания.</p>
+    <form id="quick"><label>Дата тоя<input type="date" id="qDate" required></label><label>Гостей<input type="number" id="qN" min="30" max="600" step="10" value="200" required></label><div id="qRes" role="status"></div></form>
+  </div>
+  <img src="https://images.unsplash.com/photo-1768851142314-c4ebf49ad45b?w=1300&h=1300&fit=crop&q=80&auto=format" alt="Праздничный стол с золотыми тарелками и синими салфетками">
+</section>
+<div class="orn" aria-hidden="true"></div>
+
+<section id="halls" class="halls"><h2>Три зала под разный размер тоя</h2><div id="hl" class="hl"></div></section>
+
+<section id="dates" class="dates">
+  <div class="dt"><h2>Свободные даты</h2><p>Выберите зал и день. Свободную дату держим за вами сутки после заявки.</p><div id="hTabs" class="tabs" role="group" aria-label="Зал"></div>
+  <p class="key"><span><i class="f"></i>Свободно</span><span><i class="b"></i>Занято</span></p><p class="demo">Занятые даты показаны для примера</p></div>
+  <div class="cal"><div class="ch"><button type="button" id="prev" aria-label="Предыдущий месяц">‹</button><b id="mName" aria-live="polite"></b><button type="button" id="next" aria-label="Следующий месяц">›</button></div><div id="days" class="days"></div></div>
+</section>
+
+<section id="calc" class="calc">
+  <h2>Сколько будет стоить той</h2>
+  <div class="cg">
+    <div class="opts">
+      <fieldset><legend>Какой праздник</legend><div id="types" class="tabs"></div></fieldset>
+      <fieldset><legend><label for="guests">Гостей: <output id="gOut"></output></label></legend><input type="range" id="guests" min="30" max="600" step="10"></fieldset>
+      <fieldset><legend>Меню на гостя</legend><div id="menus" class="menus"></div></fieldset>
+      <fieldset><legend>Добавить к празднику</legend><div id="extras" class="extras"></div></fieldset>
+    </div>
+    <form id="bill" class="bill">
+      <h3 id="bTitle"></h3><p id="bSub"></p><div id="rows"></div><div class="tot"><span>Итого</span><strong id="total"></strong></div><p id="per"></p>
+      <label>Ваше имя<input id="name" required autocomplete="name"></label>
+      <button class="btn">Отправить заявку в WhatsApp</button><p id="msg" role="status"></p>
+    </form>
+  </div>
+</section>
+
+<section id="invite" class="inv">
+  <div class="it"><h2>Онлайн-приглашение для гостей</h2><p>Гости получают ссылку в WhatsApp: дата, адрес, обратный отсчёт и кнопка «Келемін». Ответ приходит вам в WhatsApp.</p>
+    <form id="iForm">
+      <label>Чей праздник<input id="iWho" maxlength="44" value="Арман мен Айгерім"></label>
+      <div class="two"><label>Время<input type="time" id="iTime" value="18:00"></label><label>Язык<select id="iLang"><option value="kk">Қазақша</option><option value="ru">Русский</option></select></label></div>
+      <label>Хозяева тоя<input id="iHost" maxlength="60" value="Ерлан мен Гүлнар"></label>
+      <label>WhatsApp хозяев для ответов<input id="iTel" type="tel" inputmode="tel" maxlength="20" placeholder="+7 700 123 45 67"></label>
+      <fieldset><legend>Оформление</legend><div id="iTheme" class="tabs"></div></fieldset>
+      <div class="ib"><a class="btn" id="iOpen" target="_blank" rel="noopener">Открыть приглашение</a><button class="btn line" type="button" id="iCopy">Скопировать ссылку</button></div><p id="iMsg" role="status"></p>
+    </form></div>
+  <div class="tel"><iframe id="iv" title="Предпросмотр приглашения"></iframe></div>
+</section>
+
+<footer><div><h2>Приезжайте посмотреть залы</h2></div><p>Проспект Достык, 120<br>Ежедневно с 10:00 до 20:00</p><p>+7 700 555 05 20<br>Парковка на 150 машин</p><small>Концепт сайта: название, адрес и цены вымышлены, фото: Unsplash</small></footer>
+<script src="script.js"></script>
+</body>
+</html>

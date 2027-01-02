@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Тойға шақыру</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+body{--bg:#15305a;--fg:#fff;--ac:#e9b44c;--on:#15305a;margin:0;background:var(--bg);color:var(--fg);font:500 17px/1.55 Manrope,sans-serif;text-align:center;min-height:100vh}
+.red{--bg:#6d1027;--ac:#f0c070;--on:#4a0a1a}.white{--bg:#fff;--fg:#15305a;--ac:#b27a12;--on:#fff}
+*{box-sizing:border-box}[hidden]{display:none!important}
+main{max-width:480px;margin:auto;padding:26px 20px 40px}
+.fr{border:2px solid var(--ac);border-radius:240px 240px 24px 24px;padding:54px 20px 38px;position:relative}
+.fr::after{content:'';position:absolute;inset:7px;border:1px solid var(--ac);border-radius:232px 232px 18px 18px;pointer-events:none}
+.h{width:96px;color:var(--ac);display:block;margin:0 auto 12px}.h.dn{transform:scaleY(-1);width:64px;margin:26px auto 0}
+h1{font:600 clamp(38px,11vw,54px)/1.12 NotoD,serif;margin:14px 0 20px;overflow-wrap:anywhere;text-wrap:balance}
+.ty{font:600 23px NotoD,serif;color:var(--ac)}p{margin:0 auto;max-width:21em}
+.dt{font:600 29px/1.2 NotoD,serif;margin:28px 0 2px}.tm{font-size:20px;font-weight:700}
+#cd{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:26px 0;padding:0}#cd div{border-top:1px solid var(--ac);border-bottom:1px solid var(--ac);padding:10px 0}#cd b{display:block;font:600 31px/1.1 NotoD,serif;font-variant-numeric:tabular-nums}#cd span{font-size:14px}
+.lb{color:var(--ac);font-weight:700;margin-top:22px}.hs{font:600 24px NotoD,serif}
+.bt{display:grid;gap:10px;margin:26px 0 0}button{font:800 17px Manrope,sans-serif;min-height:56px;border-radius:28px;border:2px solid var(--ac);background:var(--ac);color:var(--on);cursor:pointer}button+button{background:none;color:var(--fg)}
+button:focus-visible{outline:3px solid var(--fg);outline-offset:3px}
+#ms{margin-top:16px;font-weight:700}
+</style>
+</head>
+<body>
+<main><div class="fr">
+<svg class="h" viewBox="-50 -46 100 78" aria-hidden="true"><g id="hn" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"><path d="M0 26V-8C0 -42 44 -46 44 -16C44 4 18 6 18 -10C18 -18 28 -20 30 -13"/><path d="M0 26V-8C0 -42 -44 -46 -44 -16C-44 4 -18 6 -18 -10C-18 -18 -28 -20 -30 -13"/></g></svg>
+<div class="ty" id="ty"></div><h1 id="who"></h1><p id="tx"></p><div class="dt" id="dt"></div><div class="tm" id="tm"></div>
+<div id="cd"></div><div class="lb" id="l1"></div><p>Banquet Hall, <span id="z"></span><br>Достык, 120</p>
+<div id="hb"><div class="lb" id="l2"></div><div class="hs" id="hs"></div></div><svg class="h dn" viewBox="-50 -46 100 78" aria-hidden="true"><use href="#hn"/></svg></div>
+<div class="bt"><button id="yes"></button><button id="no"></button></div><p id="ms" role="status"></p></main>
+<script>
+const $=i=>document.getElementById(i);
+const T={
+ kk:{t:{wed:'Үйлену тойы',uzatu:'Қыз ұзату',sundet:'Сүндет той',tusau:'Тұсаукесер',jub:'Мерейтой'},x:'Құрметті қонақ! Сізді салтанатты дастарқанымыздың қадірлі қонағы болуға шақырамыз.',m:['қаңтар','ақпан','наурыз','сәуір','мамыр','маусым','шілде','тамыз','қыркүйек','қазан','қараша','желтоқсан'],
+  f:(d,m,y)=>`${y} жылғы ${d} ${m}`,c:['күн','сағат','минут','секунд'],a:'Мекенжайы',h:'Той иелері',y:'Келемін',n:'Келе алмаймын',ry:'Тойға келемін!',rn:'Өкінішке қарай, келе алмаймын.',s:'WhatsApp ашылды. «Жіберу» батырмасын басыңыз.',u:'Той басталды!',ti:'Тойға шақыру',
+  z:{'Большой зал':'Үлкен зал','Розовый зал':'Қызғылт зал','Камерный зал':'Шағын зал'}},
+ ru:{t:{wed:'Свадьба',uzatu:'Қыз ұзату',sundet:'Сүндет той',tusau:'Тұсаукесер',jub:'Юбилей'},x:'Дорогие гости! Приглашаем вас разделить с нами радость этого дня за праздничным дастарханом.',m:['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'],
+  f:(d,m,y)=>`${d} ${m} ${y}`,c:['дней','часов','минут','секунд'],a:'Где',h:'Хозяева тоя',y:'Приду',n:'Не смогу прийти',ry:'Приду на той!',rn:'К сожалению, не смогу прийти.',s:'Открыли WhatsApp. Нажмите там «Отправить».',u:'Той уже начался!',ti:'Приглашение на той',z:{}}};
+let D,L,tick;
+function load(){
+  try{D=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(location.hash.slice(1).replaceAll('-','+').replaceAll('_','/')),c=>c.charCodeAt(0))))}
+  catch(e){D={t:'wed',w:'Арман мен Айгерім',h:'',d:'2027-06-12',c:'18:00',l:'kk',s:'blue',z:'Большой зал'}}
+  L=T[D.l]||T.kk; document.documentElement.lang=D.l==='ru'?'ru':'kk'; document.body.className=['red','white'].includes(D.s)?D.s:'';
+  const [y,m,d]=String(D.d).split('-').map(Number); document.title=`${L.ti}: ${D.w||''}`;
+  $('ty').textContent=L.t[D.t]||''; $('who').textContent=D.w||''; $('tx').textContent=L.x; $('dt').textContent=L.f(d,L.m[m-1],y); $('tm').textContent=D.c;
+  $('l1').textContent=L.a; $('z').textContent=L.z[D.z]||D.z||''; $('hb').hidden=!D.h; $('l2').textContent=L.h; $('hs').textContent=D.h||''; $('yes').textContent=L.y; $('no').textContent=L.n; $('ms').textContent='';
+  const [hh,mm]=String(D.c).split(':').map(Number), at=new Date(y,m-1,d,hh,mm);
+  clearInterval(tick); const run=()=>{let s=Math.floor((at-Date.now())/1000); if(!(s>0)){$('cd').hidden=true;$('ms').textContent=L.u;clearInterval(tick);return} $('cd').hidden=false;
+   const v=[Math.floor(s/86400),Math.floor(s/3600)%24,Math.floor(s/60)%60,s%60]; if(!$('cd').children.length||$('cd').dataset.l!==D.l){$('cd').dataset.l=D.l;$('cd').innerHTML=L.c.map(c=>`<div><b></b><span>${c}</span></div>`).join('')} v.forEach((n,i)=>$('cd').children[i].firstChild.textContent=n)}; tick=setInterval(run,1000); run();
+}
+const rsvp=t=>{window.open(`https://wa.me/${String(D.p||'').replace(/\D/g,'')}?text=`+encodeURIComponent(`${L.t[D.t]||''}, ${D.w}\n${t}`),'_blank');$('ms').textContent=L.s};
+$('yes').onclick=()=>rsvp(L.ry); $('no').onclick=()=>rsvp(L.rn);
+addEventListener('hashchange',load); load();
+</script>
+</body>
+</html>
